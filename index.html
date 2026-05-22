@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stardust - AR AI Companion</title>
+    
+    <!-- MediaPipe Holistic & Utils -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-layer" class="overlay">
+        <div class="glass-panel">
+            <h1>✨ Stardust ✨</h1>
+            <p>Your soothing AI companion. Enter your Gemini API Key to connect, then grant Camera and Microphone access.</p>
+            
+            <input type="password" id="api-key" placeholder="Enter Gemini API Key..." />
+            <button id="start-btn">Summon Stardust</button>
+            <p id="status-text" class="status"></p>
+        </div>
+    </div>
+
+    <!-- Debug Log Panel -->
+    <div id="debug-panel"></div>
+
+    <!-- Hidden Video Element for MediaPipe input -->
+    <video id="input-video" playsinline style="display: none;"></video>
+    
+    <!-- Canvas for rendering particles -->
+    <canvas id="output-canvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
